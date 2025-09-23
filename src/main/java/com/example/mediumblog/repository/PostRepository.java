@@ -1,5 +1,6 @@
 package com.example.mediumblog.repository;
 
+import com.example.mediumblog.dto.PostExcelDTO;
 import com.example.mediumblog.dto.PostTitleDateDTO;
 import com.example.mediumblog.models.Post;
 import jakarta.transaction.Transactional;
@@ -20,7 +21,7 @@ public interface PostRepository extends JpaRepository<Post, Long> {
     @Query(value = "SELECT * FROM posts ORDER BY created_at DESC LIMIT :limit OFFSET :offset", nativeQuery = true)
     List<Post> findRecentPosts(@Param("limit") int limit, @Param("offset") int offset);
 
-    @Query(value = "SELECT p.* FROM posts p JOIN users u ON p.user_id = u.id WHERE u.username LIKE %:username%", nativeQuery = true)
+    @Query(value = "SELECT p.* FROM posts p JOIN userss u ON p.user_id = u.id WHERE u.username LIKE %:username%", nativeQuery = true)
     List<Post> findPostsByUserName(@Param("username") String username);
 
     @Modifying
@@ -37,4 +38,10 @@ public interface PostRepository extends JpaRepository<Post, Long> {
     @Transactional
     @Query(value = "DELETE FROM posts WHERE id = :id", nativeQuery = true)
     int deletePostById(@Param("id") Long id);
+
+    @Query(nativeQuery = true, name="findAllPostsForExcel")
+    List<PostExcelDTO> findAllPostsForExcel(@Param("limit") int limit, @Param("offset") int offset);
+
+    @Query(value = "SELECT COUNT(*) FROM posts", nativeQuery = true)
+    long getTotalPostsCount();
 }

@@ -1,7 +1,7 @@
 package com.example.mediumblog.util;
 
 public enum ExcelFileTypes {
-    E_FORM_DATA("DATA","No,Name,Blog Name","Data");
+    DATA("DATA","No,Title,Blog Content","Data");
 
 
     private String excelType;

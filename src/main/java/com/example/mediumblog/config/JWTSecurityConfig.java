@@ -43,6 +43,7 @@ public class JWTSecurityConfig {
     public SecurityFilterChain securityFilterChain(HttpSecurity http,
                                                    Converter<Jwt, AbstractAuthenticationToken> customJwtAuthenticationConverter) throws Exception {
         http.authorizeHttpRequests(authr -> authr
+                        .requestMatchers("/api/posts/export/excel").permitAll()
                         .anyRequest().authenticated()
                 )
                 .oauth2ResourceServer(oauth2 -> oauth2

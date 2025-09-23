@@ -4,12 +4,13 @@ import com.example.mediumblog.dto.PostTitleDateDTO;
 import com.example.mediumblog.models.Post;
 import com.example.mediumblog.service.PostService;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.HttpStatus;
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.io.IOException;
 import java.util.List;
-import java.util.Optional;
 
 @RestController
 @RequestMapping("/api/posts")
@@ -67,5 +68,26 @@ public class PostController {
     public ResponseEntity<List<Post>> searchPostsByUsernameParam(@RequestParam String username) {
         List<Post> posts = postService.searchPostsByUsername(username);
         return ResponseEntity.ok(posts);
+    }
+    
+    @GetMapping("/export/excel")
+    public ResponseEntity<byte[]> exportPostsToExcel() {
+        try {
+            // Call PostService to handle Excel export logic
+            byte[] excelBytes = postService.exportPostsToExcel();
+            
+            // Set response headers for file download
+            HttpHeaders headers = new HttpHeaders();
+            headers.setContentType(MediaType.APPLICATION_OCTET_STREAM);
+            headers.setContentDispositionFormData("attachment", "posts_export.xlsx");
+            headers.setContentLength(excelBytes.length);
+            
+            return ResponseEntity.ok()
+                    .headers(headers)
+                    .body(excelBytes);
+                    
+        } catch (IOException e) {
+            return ResponseEntity.internalServerError().build();
+        }
     }
 }

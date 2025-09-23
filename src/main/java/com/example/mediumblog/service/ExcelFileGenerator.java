@@ -2,6 +2,7 @@ package com.example.mediumblog.service;
 
 
 import com.example.mediumblog.dto.GetDownloadList;
+import com.example.mediumblog.dto.PostExcelDTO;
 import com.example.mediumblog.util.Constants;
 import com.example.mediumblog.util.ExcelFileTypes;
 import org.apache.poi.ss.usermodel.Cell;
@@ -86,12 +87,12 @@ public class ExcelFileGenerator {
 
         private void writeDownloadList(CellStyle style, List<?> valueList, int currentRow) {
             for (Object jsonObject : valueList) {
-                GetDownloadList data = (GetDownloadList) jsonObject;
+                PostExcelDTO data = (PostExcelDTO) jsonObject;
                 int columnCount =0 ;
                 Row row = sheet.createRow(currentRow++);
-                createCell(row, columnCount++, data.getId(), style);
-                createCell(row, columnCount++, data.getName(), style);
-                createCell(row, columnCount, data.getBlogName(), style);
+                createCell(row, columnCount++, data.getId().toString(), style);
+                createCell(row, columnCount++, data.getTitle(), style);
+                createCell(row, columnCount, data.getContent(), style);
             }
         }
 
